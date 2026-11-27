@@ -1,13 +1,20 @@
 """Извлечение сущностей и связей из чанка. Требование FR-1."""
 import json
-from assistant.infra.llm import LLMClient, LLMError
-from assistant.infra.schemas import Chunk, ExtractionResult, \
-    ENTITY_TYPES, EXTRACTION_SCHEMA, RELATION_SIGNATURES, Relation, Entity
 
 from pydantic import BaseModel, ValidationError
 
 from assistant.infra.config import vocabulary
 from assistant.infra.grounding import CODE_TYPES, canonical_name, find_codes
+from assistant.infra.llm import LLMClient, LLMError
+from assistant.infra.schemas import (
+    ENTITY_TYPES,
+    EXTRACTION_SCHEMA,
+    RELATION_SIGNATURES,
+    Chunk,
+    Entity,
+    ExtractionResult,
+    Relation,
+)
 
 
 class RawEntity(BaseModel):

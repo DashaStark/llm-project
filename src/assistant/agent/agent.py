@@ -5,6 +5,7 @@ import re
 from collections.abc import Callable
 
 from assistant.agent.tools import TOOL_SCHEMAS
+from assistant.infra.erp_client import ErpUnavailable
 from assistant.infra.grounding import find_codes
 from assistant.infra.llm import LLMClient, tool_message
 from assistant.infra.schemas import AgentResult, ToolStep
@@ -138,7 +139,19 @@ def run_agent(
                 messages.append(tool_message(call, cached_result))
                 continue
 
-            result = tools[name](**args)
+            result = None
+            for attempt in range(3):
+                try:
+                    result = tools[name](**args)
+                    break
+                except ErpUnavailable as exc:
+                    if attempt == 2:
+                        error = f"ERP недоступна после 3 попыток: {exc}"
+                        steps.append(ToolStep(name, dict(args), error=error))
+                        messages.append(tool_message(call, {"error": "Данные ERP получить не удалось."}))
+            if result is None:
+                continue
+
             cache[cache_key] = result
             steps.append(ToolStep(name, dict(args), result=result))
             messages.append(tool_message(call, result))

@@ -40,10 +40,16 @@ def run_agent(
         {"role": "user", "content": question},
     ]
     steps: list[ToolStep] = []
+    sources: list[str] = []
     cache: dict[tuple[str, str], dict] = {}
     tool_calls_used = 0
     pending_action: dict | None = None
     needs_confirmation = False
+
+    def remember_sources(result: dict) -> None:
+        for source in result.get("sources", []) or []:
+            if isinstance(source, str) and source not in sources:
+                sources.append(source)
 
     def allowed_context() -> str:
         context = [question]
@@ -51,6 +57,16 @@ def run_agent(
             if step.result is not None:
                 context.append(json.dumps(step.result, ensure_ascii=False))
         return "\n".join(context)
+
+    def grounded(answer: str) -> bool:
+        context = allowed_context()
+        allowed_codes = set(find_codes(context))
+        if any(code not in allowed_codes for code in find_codes(answer)):
+            return False
+
+        allowed_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", context))
+        answer_numbers = re.findall(r"\b\d+(?:[.,]\d+)?\b", answer)
+        return all(number in allowed_numbers for number in answer_numbers)
 
     response = llm.chat(messages, tools=TOOL_SCHEMAS)
 
@@ -140,6 +156,7 @@ def run_agent(
             if cache_key in cache:
                 cached_result = cache[cache_key]
                 steps.append(ToolStep(name, dict(args), result=cached_result))
+                remember_sources(cached_result)
                 messages.append(tool_message(call, cached_result))
                 continue
 
@@ -158,6 +175,7 @@ def run_agent(
 
             cache[cache_key] = result
             steps.append(ToolStep(name, dict(args), result=result))
+            remember_sources(result)
             messages.append(tool_message(call, result))
 
         if needs_confirmation:
@@ -165,9 +183,38 @@ def run_agent(
             break
         response = llm.chat(messages, tools=TOOL_SCHEMAS)
 
+    answer = response.content.strip()
+    if answer and not grounded(answer):
+        messages.extend(
+            [
+                {"role": "assistant", "content": answer},
+                {
+                    "role": "user",
+                    "content": (
+                        "Исправь ответ: используй только коды, цены и остатки, "
+                        "подтверждённые вопросом или результатами инструментов."
+                    ),
+                },
+            ]
+        )
+        answer = llm.chat(messages, tools=TOOL_SCHEMAS).content.strip()
+        if not grounded(answer):
+            answer = "В базе знаний не найдено"
+
+    if not answer:
+        answer = "В базе знаний не найдено"
+    refused = (
+        any(step.result is not None and step.result.get("refused") is True for step in steps)
+        or "в базе знаний не найдено" in answer.lower()
+    )
+    if refused and "в базе знаний не найдено" not in answer.lower():
+        answer = "В базе знаний не найдено"
+
     return AgentResult(
-        answer=response.content.strip(),
+        answer=answer,
         steps=steps,
+        sources=sources,
+        refused=refused,
         needs_confirmation=needs_confirmation,
         pending_action=pending_action,
     )

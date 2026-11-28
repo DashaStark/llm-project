@@ -1,9 +1,13 @@
 """Цикл агента. Требования FR-7, FR-8, FR-9 и FR-10."""
 
+import json
+import re
 from collections.abc import Callable
 
-from assistant.infra.llm import LLMClient
-from assistant.infra.schemas import AgentResult
+from assistant.agent.tools import TOOL_SCHEMAS
+from assistant.infra.grounding import find_codes
+from assistant.infra.llm import LLMClient, tool_message
+from assistant.infra.schemas import AgentResult, ToolStep
 
 
 def run_agent(
@@ -24,5 +28,121 @@ def run_agent(
     и `pending_action`. Перед выдачей ответа коды, цены и остатки сверяются с вопросом
     и результатами инструментов.
     """
-    # TODO: цикл, проверки аргументов, повторы, подтверждение, проверка итогового ответа
-    raise NotImplementedError("Реализуйте run_agent")
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Ты ассистент сервисной службы. Используй только результаты инструментов "
+                "и не выдумывай артикулы, цены, остатки или замены."
+            ),
+        },
+        {"role": "user", "content": question},
+    ]
+    steps: list[ToolStep] = []
+    cache: dict[tuple[str, str], dict] = {}
+    tool_calls_used = 0
+
+    def allowed_context() -> str:
+        context = [question]
+        for step in steps:
+            if step.result is not None:
+                context.append(json.dumps(step.result, ensure_ascii=False))
+        return "\n".join(context)
+
+    response = llm.chat(messages, tools=TOOL_SCHEMAS)
+
+    while response.tool_calls:
+        if tool_calls_used >= max_steps:
+            limit_message = (
+                "Достигнут лимит вызовов инструментов. Заверши ответ доступными данными "
+                "и явно сообщи, что работа прервана."
+            )
+            messages.append({"role": "user", "content": limit_message})
+            response = llm.chat(messages, tools=TOOL_SCHEMAS)
+            break
+
+        messages.append(response.as_message())
+
+        for call in response.tool_calls:
+            if tool_calls_used >= max_steps:
+                break
+
+            tool_calls_used += 1
+            name = call.name
+            args = call.arguments
+
+            if "_raw" in args:
+                step = ToolStep(name, args, error="аргументы инструмента не являются читаемым JSON")
+                steps.append(step)
+                messages.append(tool_message(call, {"error": step.error}))
+                continue
+
+            if name not in tools:
+                step = ToolStep(name, args, error=f"неизвестный инструмент: {name}")
+                steps.append(step)
+                messages.append(tool_message(call, {"error": step.error}))
+                continue
+
+            schema = next(
+                (item["function"] for item in TOOL_SCHEMAS if item["function"]["name"] == name),
+                None,
+            )
+            missing = [
+                key
+                for key in (schema["parameters"]["required"] if schema else [])
+                if key not in args
+            ]
+            if missing:
+                error = "отсутствуют обязательные аргументы: " + ", ".join(missing)
+                steps.append(ToolStep(name, args, error=error))
+                messages.append(tool_message(call, {"error": error}))
+                continue
+
+            part_id = args.get("part_id")
+            if isinstance(part_id, str):
+                allowed_part_ids = set(find_codes(allowed_context()))
+                if part_id not in allowed_part_ids:
+                    error = "номер детали не подтверждён вопросом или предыдущими результатами"
+                    steps.append(ToolStep(name, args, error=error))
+                    messages.append(
+                        tool_message(
+                            call,
+                            {"error": error + "; сначала вызовите search_knowledge"},
+                        )
+                    )
+                    continue
+
+            if name == "create_service_order":
+                qty = args.get("qty")
+                if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:
+                    error = "количество должно быть положительным целым числом"
+                    steps.append(ToolStep(name, args, error=error))
+                    messages.append(tool_message(call, {"error": error}))
+                    continue
+                if not re.search(rf"\b{qty}\b", question):
+                    error = "количество в заказе должно быть названо пользователем"
+                    steps.append(ToolStep(name, args, error=error))
+                    messages.append(tool_message(call, {"error": error}))
+                    continue
+
+                if not confirm:
+                    error = "для создания заказа требуется подтверждение"
+                    steps.append(ToolStep(name, args, error=error))
+                    messages.append(tool_message(call, {"error": error}))
+                    continue
+
+            cache_key = (name, json.dumps(args, ensure_ascii=False, sort_keys=True))
+            if cache_key in cache:
+                cached_result = cache[cache_key]
+                steps.append(ToolStep(name, dict(args), result=cached_result))
+                messages.append(tool_message(call, cached_result))
+                continue
+
+            result = tools[name](**args)
+            cache[cache_key] = result
+            steps.append(ToolStep(name, dict(args), result=result))
+            messages.append(tool_message(call, result))
+
+        response = llm.chat(messages, tools=TOOL_SCHEMAS)
+
+    return AgentResult(answer=response.content.strip(), steps=steps)

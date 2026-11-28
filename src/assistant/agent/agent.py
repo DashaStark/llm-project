@@ -42,6 +42,8 @@ def run_agent(
     steps: list[ToolStep] = []
     cache: dict[tuple[str, str], dict] = {}
     tool_calls_used = 0
+    pending_action: dict | None = None
+    needs_confirmation = False
 
     def allowed_context() -> str:
         context = [question]
@@ -127,10 +129,12 @@ def run_agent(
                     continue
 
                 if not confirm:
-                    error = "для создания заказа требуется подтверждение"
-                    steps.append(ToolStep(name, args, error=error))
-                    messages.append(tool_message(call, {"error": error}))
-                    continue
+                    pending_action = {"tool": name, "args": dict(args)}
+                    needs_confirmation = True
+                    pending_result = {"pending_confirmation": True, "action": pending_action}
+                    steps.append(ToolStep(name, dict(args), result=pending_result))
+                    messages.append(tool_message(call, pending_result))
+                    break
 
             cache_key = (name, json.dumps(args, ensure_ascii=False, sort_keys=True))
             if cache_key in cache:
@@ -156,6 +160,14 @@ def run_agent(
             steps.append(ToolStep(name, dict(args), result=result))
             messages.append(tool_message(call, result))
 
+        if needs_confirmation:
+            response = llm.chat(messages, tools=TOOL_SCHEMAS)
+            break
         response = llm.chat(messages, tools=TOOL_SCHEMAS)
 
-    return AgentResult(answer=response.content.strip(), steps=steps)
+    return AgentResult(
+        answer=response.content.strip(),
+        steps=steps,
+        needs_confirmation=needs_confirmation,
+        pending_action=pending_action,
+    )

@@ -7,8 +7,8 @@
   "conflicts": 0,
   "llm": {
     "calls": 100,
-    "cache_hits": 20,
-    "prompt_tokens": 119745,
-    "completion_tokens": 50792
+    "cache_hits": 92,
+    "prompt_tokens": 126151,
+    "completion_tokens": 53312
   }
 }

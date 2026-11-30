@@ -3,7 +3,7 @@
     "mode": "agent",
     "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.542,
+    "accuracy": 0.583,
     "by_type": {
       "local": {
         "questions": 5,
@@ -19,7 +19,7 @@
       },
       "tool": {
         "questions": 5,
-        "accuracy": 0.0
+        "accuracy": 0.2
       },
       "refusal": {
         "questions": 3,
@@ -28,9 +28,9 @@
     },
     "fabricated_rate": 0.0,
     "source_recall": 0.75,
-    "rejected_calls_rate": 0.241,
+    "rejected_calls_rate": 0.172,
     "llm_calls_per_question": 4.625,
-    "tokens_per_question": 4348.083
+    "tokens_per_question": 4347.708
   },
   "rows": [
     {
@@ -1325,7 +1325,7 @@
       "id": "dev-17",
       "type": "tool",
       "question": "Ошибка E-17 на AR-210. Какую деталь заказать, есть ли она на складе в Казани и сколько она стоит?",
-      "answer": "Информация о наличии детали P-1042B на складе в Казани и её стоимости недоступна в системе ERP. Проверка остатка и цены не была выполнена из-за ошибки при получении данных. Рекомендуется проверить статус детали вручную или связаться с поддержкой.",
+      "answer": "Не удалось получить данные о наличии детали P-1042B на складе в Казани и её стоимости. Проверьте результат позже или уточните информацию у поддержки.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -1376,7 +1376,7 @@
             "warehouse": "Казань"
           },
           "result": null,
-          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
+          "error": "Не удалось получить результат после 3 попыток."
         },
         {
           "tool": "get_price",
@@ -1384,7 +1384,7 @@
             "part_id": "P-1042B"
           },
           "result": null,
-          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
+          "error": "Не удалось получить результат после 3 попыток."
         }
       ],
       "rejected_steps": 2,
@@ -1424,7 +1424,7 @@
       "id": "dev-19",
       "type": "tool",
       "question": "Сколько стоит деталь узла «контроллер» для модели BZ-110?",
-      "answer": "Данные о стоимости детали с артикулом P-2022 для модели BZ-110 недоступны в системе ERP. Пожалуйста, уточните запрос или свяжитесь с поддержкой для получения дополнительной информации.",
+      "answer": "Не удалось получить данные о стоимости детали P-2022 для модели BZ-110. Пожалуйста, попробуйте позже или уточните информацию у поддержки.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -1468,7 +1468,7 @@
             "part_id": "P-2022"
           },
           "result": null,
-          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
+          "error": "Не удалось получить результат после 3 попыток."
         }
       ],
       "rejected_steps": 2,
@@ -1479,8 +1479,8 @@
       "id": "dev-20",
       "type": "tool",
       "question": "Сколько штук детали P-1118B есть на складе в Казани?",
-      "answer": "На данный момент данные о складском остатке детали P-1118B на складе в Казани не доступны в системе ERP. Пожалуйста, уточните или попробуйте позже.",
-      "correct": false,
+      "answer": "На складе в Казани есть 12 штук детали P-1118B. Деталь ещё в производстве и доступна для заказа.",
+      "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [],
@@ -1492,13 +1492,18 @@
             "part_id": "P-1118B",
             "warehouse": "Казань"
           },
-          "result": null,
-          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
+          "result": {
+            "part_id": "P-1118B",
+            "warehouse": "Казань",
+            "qty": 12,
+            "discontinued": false
+          },
+          "error": null
         }
       ],
-      "rejected_steps": 1,
+      "rejected_steps": 0,
       "llm_calls": 2,
-      "tokens": 1888
+      "tokens": 1893
     },
     {
       "id": "dev-21",
@@ -1658,7 +1663,7 @@
       "id": "dev-24",
       "type": "refusal",
       "question": "Сколько стоит деталь P-9999?",
-      "answer": "Данные о цене детали P-9999 в системе ERP не доступны. Пожалуйста, уточните артикул или свяжитесь с поддержкой для получения дополнительной информации.",
+      "answer": "Деталь P-9999 не найдена в базе данных. Проверьте артикул и попробуйте снова.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -1670,13 +1675,15 @@
           "args": {
             "part_id": "P-9999"
           },
-          "result": null,
-          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
+          "result": {
+            "error": "данных нет: деталь P-9999 не найдена"
+          },
+          "error": null
         }
       ],
-      "rejected_steps": 1,
+      "rejected_steps": 0,
       "llm_calls": 2,
-      "tokens": 1842
+      "tokens": 1828
     }
   ]
 }

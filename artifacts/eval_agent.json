@@ -3,7 +3,7 @@
     "mode": "agent",
     "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.583,
+    "accuracy": 0.667,
     "by_type": {
       "local": {
         "questions": 5,
@@ -19,7 +19,7 @@
       },
       "tool": {
         "questions": 5,
-        "accuracy": 0.2
+        "accuracy": 0.6
       },
       "refusal": {
         "questions": 3,
@@ -28,9 +28,9 @@
     },
     "fabricated_rate": 0.0,
     "source_recall": 0.75,
-    "rejected_calls_rate": 0.172,
-    "llm_calls_per_question": 4.625,
-    "tokens_per_question": 4347.708
+    "rejected_calls_rate": 0.069,
+    "llm_calls_per_question": 4.667,
+    "tokens_per_question": 4406.792
   },
   "rows": [
     {
@@ -1325,8 +1325,8 @@
       "id": "dev-17",
       "type": "tool",
       "question": "Ошибка E-17 на AR-210. Какую деталь заказать, есть ли она на складе в Казани и сколько она стоит?",
-      "answer": "Не удалось получить данные о наличии детали P-1042B на складе в Казани и её стоимости. Проверьте результат позже или уточните информацию у поддержки.",
-      "correct": false,
+      "answer": "Деталь, соответствующая ошибке E-17 на AR-210, — это пусковое реле с артикулом P-1042B.\n\nНа складе в Казани остаток детали P-1042B составляет 3 штуки.\n\nЦена детали P-1042B — 2630 рублей.",
+      "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [
@@ -1375,21 +1375,31 @@
             "part_id": "P-1042B",
             "warehouse": "Казань"
           },
-          "result": null,
-          "error": "Не удалось получить результат после 3 попыток."
+          "result": {
+            "part_id": "P-1042B",
+            "warehouse": "Казань",
+            "qty": 3,
+            "discontinued": false
+          },
+          "error": null
         },
         {
           "tool": "get_price",
           "args": {
             "part_id": "P-1042B"
           },
-          "result": null,
-          "error": "Не удалось получить результат после 3 попыток."
+          "result": {
+            "part_id": "P-1042B",
+            "name": "пусковое реле",
+            "price_rub": 2630,
+            "discontinued": false
+          },
+          "error": null
         }
       ],
-      "rejected_steps": 2,
+      "rejected_steps": 0,
       "llm_calls": 5,
-      "tokens": 5696
+      "tokens": 5772
     },
     {
       "id": "dev-18",
@@ -1424,8 +1434,8 @@
       "id": "dev-19",
       "type": "tool",
       "question": "Сколько стоит деталь узла «контроллер» для модели BZ-110?",
-      "answer": "Не удалось получить данные о стоимости детали P-2022 для модели BZ-110. Пожалуйста, попробуйте позже или уточните информацию у поддержки.",
-      "correct": false,
+      "answer": "Деталь P-2022 (контроллер) стоит 17210 рублей.",
+      "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [
@@ -1467,13 +1477,18 @@
           "args": {
             "part_id": "P-2022"
           },
-          "result": null,
-          "error": "Не удалось получить результат после 3 попыток."
+          "result": {
+            "part_id": "P-2022",
+            "name": "контроллер",
+            "price_rub": 17210,
+            "discontinued": false
+          },
+          "error": null
         }
       ],
-      "rejected_steps": 2,
-      "llm_calls": 5,
-      "tokens": 4515
+      "rejected_steps": 1,
+      "llm_calls": 6,
+      "tokens": 5857
     },
     {
       "id": "dev-20",

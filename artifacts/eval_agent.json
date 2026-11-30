@@ -3,23 +3,23 @@
     "mode": "agent",
     "model": "qwen3:4b-instruct-2507-q4_K_M",
     "questions": 24,
-    "accuracy": 0.208,
+    "accuracy": 0.542,
     "by_type": {
       "local": {
         "questions": 5,
-        "accuracy": 0.4
+        "accuracy": 0.8
       },
       "multihop": {
         "questions": 7,
-        "accuracy": 0.0
+        "accuracy": 0.571
       },
       "global": {
         "questions": 4,
-        "accuracy": 0.0
+        "accuracy": 0.75
       },
       "tool": {
         "questions": 5,
-        "accuracy": 0.2
+        "accuracy": 0.0
       },
       "refusal": {
         "questions": 3,
@@ -27,22 +27,33 @@
       }
     },
     "fabricated_rate": 0.0,
-    "source_recall": 0.344,
-    "rejected_calls_rate": 0.138,
-    "llm_calls_per_question": 9.25,
-    "tokens_per_question": 4914.125
+    "source_recall": 0.75,
+    "rejected_calls_rate": 0.241,
+    "llm_calls_per_question": 4.625,
+    "tokens_per_question": 4348.083
   },
   "rows": [
     {
       "id": "dev-01",
       "type": "local",
       "question": "По какому регламенту устраняют ошибку E-17?",
-      "answer": "В базе знаний не найдено",
-      "correct": false,
-      "refused": true,
+      "answer": "По регламенту SP-104 устраняют ошибку E-17.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "bulletin_SB-2025-03.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "procedure_SP-104.md",
+        "report_R-2025-003.md",
+        "report_R-2025-012.md",
+        "report_R-2025-023.md",
+        "report_R-2025-036.md"
+      ],
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "search_knowledge",
@@ -50,17 +61,40 @@
             "question": "По какому регламенту устраняют ошибку E-17?"
           },
           "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
+            "answer": "E-17 -INDICATES-> пусковое реле  \nE-17 -FIXED_BY-> SP-104  \n\nСледовательно, по регламенту SP-104 устраняют ошибку E-17.\n\nОтвет: по регламенту SP-104.",
+            "facts": [
+              "E-17 -INDICATES-> пусковое реле",
+              "E-17 -FIXED_BY-> SP-104",
+              "AR-210 -FAILED-> пусковое реле",
+              "AR-210 -HAS_PART-> P-1042",
+              "AR-220 -FAILED-> пусковое реле",
+              "AR-310 -FAILED-> пусковое реле",
+              "AR-310 -HAS_PART-> P-1142",
+              "AR-320 -FAILED-> пусковое реле",
+              "AR-320 -HAS_PART-> P-1142",
+              "P-1042 -IS_A-> пусковое реле",
+              "P-1142 -IS_A-> пусковое реле"
+            ],
+            "sources": [
+              "bulletin_SB-2025-03.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "procedure_SP-104.md",
+              "report_R-2025-003.md",
+              "report_R-2025-012.md",
+              "report_R-2025-023.md",
+              "report_R-2025-036.md"
+            ],
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2154
+      "tokens": 2632
     },
     {
       "id": "dev-02",
@@ -71,18 +105,20 @@
       "refused": false,
       "fabricated": [],
       "sources": [
+        "bulletin_SB-2025-06.md",
+        "bulletin_SB-2025-09.md",
         "manual_GS-410.md",
         "manual_GS-420.md",
         "manual_GS-510.md",
         "manual_GS-520.md",
         "procedure_SP-112.md",
+        "procedure_SP-113.md",
+        "report_R-2025-007.md",
         "report_R-2025-013.md",
         "report_R-2025-015.md",
-        "report_R-2025-018.md",
         "report_R-2025-019.md",
         "report_R-2025-025.md",
-        "report_R-2025-029.md",
-        "report_R-2025-035.md"
+        "report_R-2025-029.md"
       ],
       "source_recall": 1.0,
       "steps": [
@@ -94,25 +130,36 @@
           "result": {
             "answer": "Ошибка E-22 указывает на отказ циркуляционного насоса.",
             "facts": [
+              "E-22 -INDICATES-> реле протока",
               "E-22 -INDICATES-> циркуляционный насос",
+              "E-22 -FIXED_BY-> SP-112",
+              "E-23 -INDICATES-> реле протока",
               "GS-410 -FAILED-> циркуляционный насос",
+              "GS-410 -HAS_PART-> P-3062",
+              "GS-410 -HAS_PART-> P-3066",
               "GS-420 -FAILED-> циркуляционный насос",
+              "GS-420 -HAS_PART-> P-3062",
+              "GS-420 -HAS_PART-> P-3066",
               "GS-510 -FAILED-> циркуляционный насос",
-              "GS-520 -FAILED-> циркуляционный насос"
+              "P-3062 -IS_A-> циркуляционный насос",
+              "P-3062C -IS_A-> циркуляционный насос",
+              "P-3066 -IS_A-> реле протока"
             ],
             "sources": [
+              "bulletin_SB-2025-06.md",
+              "bulletin_SB-2025-09.md",
               "manual_GS-410.md",
               "manual_GS-420.md",
               "manual_GS-510.md",
               "manual_GS-520.md",
               "procedure_SP-112.md",
+              "procedure_SP-113.md",
+              "report_R-2025-007.md",
               "report_R-2025-013.md",
               "report_R-2025-015.md",
-              "report_R-2025-018.md",
               "report_R-2025-019.md",
               "report_R-2025-025.md",
-              "report_R-2025-029.md",
-              "report_R-2025-035.md"
+              "report_R-2025-029.md"
             ],
             "refused": false
           },
@@ -121,7 +168,7 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2331
+      "tokens": 2674
     },
     {
       "id": "dev-03",
@@ -142,14 +189,102 @@
       "id": "dev-04",
       "type": "local",
       "question": "В какую линейку входит модель BZ-210?",
-      "answer": "Модель BZ-210 входит в линейку «Бриз».",
+      "answer": "Модель BZ-210 входит в линейку Бриз.",
       "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [
-        "bulletin_SB-2025-01.md",
         "bulletin_SB-2025-04.md",
-        "bulletin_SB-2025-08.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "procedure_SP-110.md",
+        "report_R-2025-002.md",
+        "report_R-2025-004.md",
+        "report_R-2025-008.md",
+        "report_R-2025-009.md",
+        "report_R-2025-013.md",
+        "report_R-2025-016.md",
+        "report_R-2025-017.md",
+        "report_R-2025-019.md",
+        "report_R-2025-020.md",
+        "report_R-2025-021.md",
+        "report_R-2025-022.md",
+        "report_R-2025-024.md",
+        "report_R-2025-025.md",
+        "report_R-2025-027.md",
+        "report_R-2025-029.md",
+        "report_R-2025-030.md",
+        "report_R-2025-033.md",
+        "report_R-2025-035.md",
+        "report_R-2025-038.md",
+        "report_R-2025-040.md"
+      ],
+      "source_recall": 1.0,
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "В какую линейку входит модель BZ-210?"
+          },
+          "result": {
+            "answer": "Модель BZ-210 входит в линейку Бриз.",
+            "sources": [
+              "bulletin_SB-2025-04.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "procedure_SP-110.md",
+              "report_R-2025-002.md",
+              "report_R-2025-004.md",
+              "report_R-2025-008.md",
+              "report_R-2025-009.md",
+              "report_R-2025-013.md",
+              "report_R-2025-016.md",
+              "report_R-2025-017.md",
+              "report_R-2025-019.md",
+              "report_R-2025-020.md",
+              "report_R-2025-021.md",
+              "report_R-2025-022.md",
+              "report_R-2025-024.md",
+              "report_R-2025-025.md",
+              "report_R-2025-027.md",
+              "report_R-2025-029.md",
+              "report_R-2025-030.md",
+              "report_R-2025-033.md",
+              "report_R-2025-035.md",
+              "report_R-2025-038.md",
+              "report_R-2025-040.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        }
+      ],
+      "rejected_steps": 0,
+      "llm_calls": 11,
+      "tokens": 9848
+    },
+    {
+      "id": "dev-05",
+      "type": "local",
+      "question": "Чем заменена деталь P-2110?",
+      "answer": "Деталь P-2110 заменена на P-2110B.",
+      "correct": true,
+      "refused": false,
+      "fabricated": [],
+      "sources": [
+        "bulletin_SB-2025-05.md",
         "manual_AR-210.md",
         "manual_AR-220.md",
         "manual_AR-310.md",
@@ -162,35 +297,52 @@
         "manual_GS-420.md",
         "manual_GS-510.md",
         "manual_GS-520.md",
-        "procedure_SP-108.md",
-        "procedure_SP-110.md",
-        "report_R-2025-004.md",
-        "report_R-2025-005.md",
-        "report_R-2025-008.md",
-        "report_R-2025-014.md",
-        "report_R-2025-016.md",
-        "report_R-2025-017.md",
-        "report_R-2025-020.md",
-        "report_R-2025-021.md",
-        "report_R-2025-024.md",
-        "report_R-2025-030.md",
-        "report_R-2025-033.md",
+        "procedure_SP-101.md",
+        "procedure_SP-102.md",
         "report_R-2025-038.md",
         "report_R-2025-040.md"
       ],
       "source_recall": 1.0,
       "steps": [
         {
-          "tool": "summarize_topic",
+          "tool": "search_knowledge",
           "args": {
-            "question": "В какую линейку входит модель BZ-210?"
+            "question": "чем заменена деталь P-2110"
           },
           "result": {
-            "answer": "Модель BZ-210 входит в линейку «Бриз».",
+            "answer": "Деталь P-2110 заменена на P-2110B.",
+            "facts": [
+              "P-2110 -REPLACED_BY-> P-2110B",
+              "E-11 -INDICATES-> компрессор",
+              "E-12 -INDICATES-> компрессор",
+              "BZ-120 -FAILED-> компрессор",
+              "BZ-120 -HAS_PART-> P-2010",
+              "BZ-120 -BELONGS_TO-> Бриз",
+              "BZ-220 -HAS_PART-> P-2110",
+              "BZ-220 -HAS_PART-> P-2114",
+              "BZ-220 -HAS_PART-> P-2118",
+              "BZ-220 -HAS_PART-> P-2122",
+              "BZ-220 -HAS_PART-> P-2126",
+              "BZ-220 -HAS_PART-> P-2146",
+              "BZ-220 -HAS_PART-> P-2154",
+              "BZ-220 -HAS_PART-> P-2158",
+              "BZ-220 -BELONGS_TO-> Арктика",
+              "BZ-220 -BELONGS_TO-> Бриз",
+              "P-1010 -IS_A-> компрессор",
+              "P-1010 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-1110 -IS_A-> компрессор",
+              "P-1110 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-2010 -IS_A-> компрессор",
+              "P-2010 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-2110 -IS_A-> компрессор",
+              "P-2110 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-2110B -SUPPLIED_BY-> КомпрессорМаш",
+              "P-3010 -IS_A-> компрессор",
+              "P-3010 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-3110 -SUPPLIED_BY-> КомпрессорМаш"
+            ],
             "sources": [
-              "bulletin_SB-2025-01.md",
-              "bulletin_SB-2025-04.md",
-              "bulletin_SB-2025-08.md",
+              "bulletin_SB-2025-05.md",
               "manual_AR-210.md",
               "manual_AR-220.md",
               "manual_AR-310.md",
@@ -203,19 +355,8 @@
               "manual_GS-420.md",
               "manual_GS-510.md",
               "manual_GS-520.md",
-              "procedure_SP-108.md",
-              "procedure_SP-110.md",
-              "report_R-2025-004.md",
-              "report_R-2025-005.md",
-              "report_R-2025-008.md",
-              "report_R-2025-014.md",
-              "report_R-2025-016.md",
-              "report_R-2025-017.md",
-              "report_R-2025-020.md",
-              "report_R-2025-021.md",
-              "report_R-2025-024.md",
-              "report_R-2025-030.md",
-              "report_R-2025-033.md",
+              "procedure_SP-101.md",
+              "procedure_SP-102.md",
               "report_R-2025-038.md",
               "report_R-2025-040.md"
             ],
@@ -225,56 +366,27 @@
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 33,
-      "tokens": 13828
-    },
-    {
-      "id": "dev-05",
-      "type": "local",
-      "question": "Чем заменена деталь P-2110?",
-      "answer": "В базе знаний не найдено",
-      "correct": false,
-      "refused": true,
-      "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
-      "steps": [
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "чем заменена деталь P-2110"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2171
+      "tokens": 3187
     },
     {
       "id": "dev-06",
       "type": "multihop",
       "question": "Какую деталь заказать при ошибке E-17 на AR-210?",
-      "answer": "При ошибке E-17 на AR-210 требуется пусковое реле.",
-      "correct": false,
+      "answer": "При ошибке E-17 на AR-210 требуется деталь P-1042B.",
+      "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [
+        "bulletin_SB-2025-03.md",
         "manual_AR-210.md",
         "manual_AR-220.md",
         "manual_AR-310.md",
         "manual_AR-320.md",
         "report_R-2025-012.md",
-        "report_R-2025-028.md",
-        "report_R-2025-039.md"
+        "report_R-2025-023.md"
       ],
-      "source_recall": 0.75,
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "search_knowledge",
@@ -282,19 +394,24 @@
             "question": "Какая деталь требуется при ошибке E-17 на AR-210?"
           },
           "result": {
-            "answer": "При ошибке E-17 на AR-210 требуется пусковое реле.",
+            "answer": "Ошибка E-17 указывает на пусковое реле.  \nAR-210 неисправен из-за пускового реле.  \nAR-210 содержит деталь P-1042, которая является пусковым реле.  \nP-1042 заменяется на P-1042B.  \nСледовательно, при ошибке E-17 на AR-210 требуется деталь P-1042B.\n\nОтвет: P-1042B.",
             "facts": [
+              "P-1042 -REPLACED_BY-> P-1042B",
               "E-17 -INDICATES-> пусковое реле",
-              "AR-210 -FAILED-> пусковое реле"
+              "AR-210 -FAILED-> пусковое реле",
+              "AR-210 -HAS_PART-> P-1042",
+              "P-1042 -IS_A-> пусковое реле",
+              "P-1042 -SUPPLIED_BY-> ХолодКомплект",
+              "P-1042B -SUPPLIED_BY-> ХолодКомплект"
             ],
             "sources": [
+              "bulletin_SB-2025-03.md",
               "manual_AR-210.md",
               "manual_AR-220.md",
               "manual_AR-310.md",
               "manual_AR-320.md",
               "report_R-2025-012.md",
-              "report_R-2025-028.md",
-              "report_R-2025-039.md"
+              "report_R-2025-023.md"
             ],
             "refused": false
           },
@@ -303,7 +420,7 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2171
+      "tokens": 2584
     },
     {
       "id": "dev-07",
@@ -319,11 +436,12 @@
         "manual_GS-510.md",
         "manual_GS-520.md",
         "procedure_SP-112.md",
+        "report_R-2025-007.md",
         "report_R-2025-013.md",
         "report_R-2025-015.md",
         "report_R-2025-019.md",
-        "report_R-2025-029.md",
-        "report_R-2025-035.md"
+        "report_R-2025-025.md",
+        "report_R-2025-029.md"
       ],
       "source_recall": 1.0,
       "steps": [
@@ -344,11 +462,12 @@
               "manual_GS-510.md",
               "manual_GS-520.md",
               "procedure_SP-112.md",
+              "report_R-2025-007.md",
               "report_R-2025-013.md",
               "report_R-2025-015.md",
               "report_R-2025-019.md",
-              "report_R-2025-029.md",
-              "report_R-2025-035.md"
+              "report_R-2025-025.md",
+              "report_R-2025-029.md"
             ],
             "refused": false
           },
@@ -357,7 +476,7 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2232
+      "tokens": 2246
     },
     {
       "id": "dev-08",
@@ -386,18 +505,27 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2265
+      "tokens": 2788
     },
     {
       "id": "dev-09",
       "type": "multihop",
       "question": "Какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»?",
-      "answer": "В базе знаний не найдено информация о детали, которая ставится в BZ-110 как узел «нагреватель оттайки».",
-      "correct": false,
-      "refused": true,
+      "answer": "Деталь, которая сейчас ставится в BZ-110 как узел «нагреватель оттайки», — это **P-2054C**.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "bulletin_SB-2025-04.md",
+        "bulletin_SB-2025-08.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "report_R-2025-004.md",
+        "report_R-2025-030.md",
+        "report_R-2025-033.md"
+      ],
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "search_knowledge",
@@ -405,28 +533,88 @@
             "question": "Какая деталь сейчас ставится в BZ-110 как узел «нагреватель оттайки»?"
           },
           "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
+            "answer": "Деталь, которая сейчас ставится в BZ-110 как узел «нагреватель оттайки», — это P-2054C.\n\nОбоснование:\n\n- По факту 31: P-2054 — IS_A → нагреватель оттайки.\n- По факту 1: P-2054 — REPLACED_BY → P-2054B.\n- По факту 2: P-2054B — REPLACED_BY → P-2054C.\n- Следовательно, цепочка замены: P-2054 → P-2054B → P-2054C.\n- По факту 10: BZ-110 — HAS_PART → P-2054.\n- Поскольку P-2054 был заменён на P-2054B, а затем на P-2054C, и в базе знаний нет информации о том, что BZ-110 использует другую деталь, то по логике замены, текущая версия детали, установленной в BZ-110, — это P-2054C.\n\nОтвет: P-2054C.",
+            "facts": [
+              "P-2054 -REPLACED_BY-> P-2054B",
+              "P-2054B -REPLACED_BY-> P-2054C",
+              "BZ-110 -FAILED-> нагреватель оттайки",
+              "BZ-110 -HAS_PART-> P-2010",
+              "BZ-110 -HAS_PART-> P-2014",
+              "BZ-110 -HAS_PART-> P-2018",
+              "BZ-110 -HAS_PART-> P-2022",
+              "BZ-110 -HAS_PART-> P-2026",
+              "BZ-110 -HAS_PART-> P-2046",
+              "BZ-110 -HAS_PART-> P-2054",
+              "BZ-110 -HAS_PART-> P-2058",
+              "BZ-110 -BELONGS_TO-> Бриз",
+              "BZ-120 -FAILED-> нагреватель оттайки",
+              "BZ-120 -HAS_PART-> P-2010",
+              "BZ-120 -HAS_PART-> P-2014",
+              "BZ-120 -HAS_PART-> P-2018",
+              "BZ-120 -HAS_PART-> P-2022",
+              "BZ-120 -HAS_PART-> P-2026",
+              "BZ-120 -HAS_PART-> P-2046",
+              "BZ-120 -HAS_PART-> P-2054",
+              "BZ-120 -HAS_PART-> P-2058",
+              "BZ-120 -BELONGS_TO-> Бриз",
+              "BZ-210 -FAILED-> нагреватель оттайки",
+              "BZ-210 -BELONGS_TO-> Бриз",
+              "P-2010 -SUPPLIED_BY-> КомпрессорМаш",
+              "P-2014 -SUPPLIED_BY-> ВентПром",
+              "P-2018 -SUPPLIED_BY-> ТермоПрибор",
+              "P-2022 -SUPPLIED_BY-> АвтоматикаСевер",
+              "P-2026 -SUPPLIED_BY-> ХолодКомплект",
+              "P-2046 -SUPPLIED_BY-> ВентПром",
+              "P-2054 -IS_A-> нагреватель оттайки",
+              "P-2054 -SUPPLIED_BY-> ТермоПрибор",
+              "P-2054B -SUPPLIED_BY-> ТермоПрибор",
+              "P-2054C -SUPPLIED_BY-> ТермоПрибор",
+              "P-2058 -SUPPLIED_BY-> ТермоПрибор"
+            ],
+            "sources": [
+              "bulletin_SB-2025-04.md",
+              "bulletin_SB-2025-08.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "report_R-2025-004.md",
+              "report_R-2025-030.md",
+              "report_R-2025-033.md"
+            ],
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2235
+      "tokens": 4100
     },
     {
       "id": "dev-10",
       "type": "multihop",
       "question": "По какому регламенту устраняют отказ узла «вентилятор испарителя»?",
-      "answer": "В базе знаний не найдено",
-      "correct": false,
-      "refused": true,
+      "answer": "По регламенту SP-108.",
+      "correct": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "bulletin_SB-2025-01.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "procedure_SP-108.md",
+        "report_R-2025-004.md",
+        "report_R-2025-021.md",
+        "report_R-2025-030.md",
+        "report_R-2025-040.md"
+      ],
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "search_knowledge",
@@ -434,17 +622,75 @@
             "question": "по какому регламенту устраняют отказ узла «вентилятор испарителя»"
           },
           "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
+            "answer": "Вопрос: по какому регламенту устраняют отказ узла «вентилятор испарителя»?\n\nФакты:\n\n- Узел «вентилятор испарителя» обозначен в системе как:\n  - P-1046 (по факту 1 и 31)\n  - P-1146 (по факту 34)\n  - P-2046 (по факту 38)\n  - P-2146 (по факту 41)\n\n- Отказ узла «вентилятор испарителя» может быть связан с:\n  - BZ-120 — FAILED -> вентилятор испарителя (факт 17)\n\n- BZ-120 — FAILED -> вентилятор испарителя (факт 17)\n\n- BZ-120 — FIXED_BY -> SP-108 (факт 3)\n\nСледовательно, при отказе вентилятора испарителя (например, в BZ-120), устранение проводится по регламенту SP-108.\n\n**Ответ: по регламенту SP-108.**",
+            "facts": [
+              "P-1046 -REPLACED_BY-> P-1046B",
+              "E-18 -INDICATES-> вентилятор испарителя",
+              "E-18 -FIXED_BY-> SP-108",
+              "AR-210 -HAS_PART-> P-1046",
+              "AR-310 -HAS_PART-> P-1146",
+              "AR-320 -HAS_PART-> P-1146",
+              "BZ-110 -FAILED-> нагреватель оттайки",
+              "BZ-110 -HAS_PART-> P-2010",
+              "BZ-110 -HAS_PART-> P-2014",
+              "BZ-110 -HAS_PART-> P-2018",
+              "BZ-110 -HAS_PART-> P-2022",
+              "BZ-110 -HAS_PART-> P-2026",
+              "BZ-110 -HAS_PART-> P-2046",
+              "BZ-110 -HAS_PART-> P-2054",
+              "BZ-110 -HAS_PART-> P-2058",
+              "BZ-110 -BELONGS_TO-> Бриз",
+              "BZ-120 -FAILED-> вентилятор испарителя",
+              "BZ-120 -FAILED-> компрессор",
+              "BZ-120 -FAILED-> нагреватель оттайки",
+              "BZ-120 -HAS_PART-> P-2010",
+              "BZ-120 -HAS_PART-> P-2014",
+              "BZ-120 -HAS_PART-> P-2018",
+              "BZ-120 -HAS_PART-> P-2022",
+              "BZ-120 -HAS_PART-> P-2026",
+              "BZ-120 -HAS_PART-> P-2046",
+              "BZ-120 -HAS_PART-> P-2054",
+              "BZ-120 -HAS_PART-> P-2058",
+              "BZ-120 -BELONGS_TO-> Бриз",
+              "BZ-220 -HAS_PART-> P-2146",
+              "BZ-220 -BELONGS_TO-> Бриз",
+              "P-1046 -IS_A-> вентилятор испарителя",
+              "P-1046 -SUPPLIED_BY-> ВентПром",
+              "P-1046B -SUPPLIED_BY-> ВентПром",
+              "P-1146 -IS_A-> вентилятор испарителя",
+              "P-1146 -SUPPLIED_BY-> ВентПром",
+              "P-2010 -IS_A-> компрессор",
+              "P-2014 -SUPPLIED_BY-> ВентПром",
+              "P-2046 -IS_A-> вентилятор испарителя",
+              "P-2046 -SUPPLIED_BY-> ВентПром",
+              "P-2054 -IS_A-> нагреватель оттайки",
+              "P-2146 -IS_A-> вентилятор испарителя",
+              "P-2146 -SUPPLIED_BY-> ВентПром"
+            ],
+            "sources": [
+              "bulletin_SB-2025-01.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "procedure_SP-108.md",
+              "report_R-2025-004.md",
+              "report_R-2025-021.md",
+              "report_R-2025-030.md",
+              "report_R-2025-040.md"
+            ],
+            "refused": false
           },
           "error": null
         }
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2482
+      "tokens": 4329
     },
     {
       "id": "dev-11",
@@ -473,136 +719,18 @@
       ],
       "rejected_steps": 0,
       "llm_calls": 3,
-      "tokens": 2453
+      "tokens": 2829
     },
     {
       "id": "dev-12",
       "type": "multihop",
       "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?",
-      "answer": "В базе знаний не найдено",
-      "correct": false,
-      "refused": true,
-      "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
-      "steps": [
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
-      "llm_calls": 3,
-      "tokens": 2228
-    },
-    {
-      "id": "dev-13",
-      "type": "global",
-      "question": "Какой узел чаще всего отказывает в линейке «Арктика»?",
-      "answer": "В базе знаний не найдено информации о том, какой узел чаще всего отказывает в линейке «Арктика». Пожалуйста, уточните вопрос или предоставьте дополнительные детали.",
-      "correct": false,
-      "refused": true,
-      "fabricated": [],
-      "sources": [],
-      "source_recall": null,
-      "steps": [
-        {
-          "tool": "summarize_topic",
-          "args": {
-            "question": "Какой узел чаще всего отказывает в линейке «Арктика»?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "sources": [],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
-      "llm_calls": 33,
-      "tokens": 13786
-    },
-    {
-      "id": "dev-14",
-      "type": "global",
-      "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?",
-      "answer": "В базе знаний не найдено информацию о том, какой узел чаще всего отказывает в линейке «Гольфстрим». Пожалуйста, уточните вопрос или предоставьте дополнительные детали.",
-      "correct": false,
-      "refused": true,
-      "fabricated": [],
-      "sources": [],
-      "source_recall": null,
-      "steps": [
-        {
-          "tool": "summarize_topic",
-          "args": {
-            "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "sources": [],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
-      "llm_calls": 33,
-      "tokens": 13807
-    },
-    {
-      "id": "dev-15",
-      "type": "global",
-      "question": "У какой модели линейки «Бриз» больше всего отказов?",
-      "answer": "В базе знаний не найдено информации о количестве отказов по моделям линейки «Бриз». Пожалуйста, уточните вопрос или предоставьте дополнительные детали.",
-      "correct": false,
-      "refused": true,
-      "fabricated": [],
-      "sources": [],
-      "source_recall": null,
-      "steps": [
-        {
-          "tool": "summarize_topic",
-          "args": {
-            "question": "У какой модели линейки «Бриз» больше всего отказов?"
-          },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "sources": [],
-            "refused": true
-          },
-          "error": null
-        }
-      ],
-      "rejected_steps": 0,
-      "llm_calls": 33,
-      "tokens": 13350
-    },
-    {
-      "id": "dev-16",
-      "type": "global",
-      "question": "Какие детали из руководств линейки «Бриз» сняты с производства?",
-      "answer": "Детали линейки «Бриз» не сняты с производства. В имеющихся документах не содержится информации о снятии деталей с производства, а также линейка «Бриз» не упоминается. На основании этого можно сделать вывод, что производство деталей для линейки «Бриз» продолжается.",
-      "correct": false,
+      "answer": "Деталь, необходимую при ошибке E-14 на AR-320, нужно заказывать у поставщика **ТермоПрибор**.",
+      "correct": true,
       "refused": false,
       "fabricated": [],
       "sources": [
-        "bulletin_SB-2025-01.md",
         "bulletin_SB-2025-02.md",
-        "bulletin_SB-2025-04.md",
-        "bulletin_SB-2025-07.md",
-        "bulletin_SB-2025-08.md",
-        "bulletin_SB-2025-10.md",
         "manual_AR-210.md",
         "manual_AR-220.md",
         "manual_AR-310.md",
@@ -615,59 +743,32 @@
         "manual_GS-420.md",
         "manual_GS-510.md",
         "manual_GS-520.md",
-        "procedure_SP-103.md",
         "procedure_SP-105.md",
-        "procedure_SP-108.md",
-        "procedure_SP-110.md",
-        "procedure_SP-111.md",
-        "procedure_SP-112.md",
         "report_R-2025-001.md",
-        "report_R-2025-002.md",
-        "report_R-2025-004.md",
-        "report_R-2025-005.md",
-        "report_R-2025-007.md",
-        "report_R-2025-008.md",
         "report_R-2025-009.md",
-        "report_R-2025-011.md",
-        "report_R-2025-013.md",
-        "report_R-2025-014.md",
-        "report_R-2025-015.md",
-        "report_R-2025-016.md",
-        "report_R-2025-017.md",
-        "report_R-2025-018.md",
-        "report_R-2025-019.md",
-        "report_R-2025-020.md",
-        "report_R-2025-021.md",
-        "report_R-2025-022.md",
-        "report_R-2025-024.md",
-        "report_R-2025-025.md",
         "report_R-2025-026.md",
         "report_R-2025-027.md",
-        "report_R-2025-029.md",
-        "report_R-2025-030.md",
-        "report_R-2025-031.md",
-        "report_R-2025-032.md",
-        "report_R-2025-033.md",
-        "report_R-2025-035.md",
-        "report_R-2025-038.md",
-        "report_R-2025-040.md"
+        "report_R-2025-032.md"
       ],
-      "source_recall": null,
+      "source_recall": 1.0,
       "steps": [
         {
-          "tool": "summarize_topic",
+          "tool": "search_knowledge",
           "args": {
-            "question": "детали линейки «Бриз» сняты с производства"
+            "question": "Деталь какого поставщика нужна при ошибке E-14 на AR-320?"
           },
           "result": {
-            "answer": "Детали линейки «Бриз» не сняты с производства, так как в сводке не содержится информация о линейке «Бриз» или её деталях. Несмотря на отсутствие прямых упоминаний, в нескольких ответах указывается, что в сводке не указано снятие деталей с производства, а также что линейка «Бриз» не упоминается. Наиболее полезные ответы (с полезностью 10 и 9) подтверждают отсутствие данных о линейке «Бриз», что делает вывод о её продолжении производства обоснованным. Таким образом, на основании имеющейся информации можно сделать вывод, что детали линейки «Бриз» не сняты с производства.",
+            "answer": "При ошибке E-14 на AR-320 требуется датчик температуры P-1118.  \nP-1118 заменён на P-1118B.  \nP-1118B поставляется от ТермоПрибор.  \n\nСледовательно, деталь, необходимую при ошибке E-14 на AR-320, нужно заказывать у поставщика **ТермоПрибор**.  \n\nОтвет: **ТермоПрибор**.",
+            "facts": [
+              "P-1118 -REPLACED_BY-> P-1118B",
+              "E-14 -INDICATES-> датчик температуры",
+              "AR-320 -HAS_PART-> P-1118",
+              "P-1118 -IS_A-> датчик температуры",
+              "P-1118 -SUPPLIED_BY-> ТермоПрибор",
+              "P-1118B -SUPPLIED_BY-> ТермоПрибор"
+            ],
             "sources": [
-              "bulletin_SB-2025-01.md",
               "bulletin_SB-2025-02.md",
-              "bulletin_SB-2025-04.md",
-              "bulletin_SB-2025-07.md",
-              "bulletin_SB-2025-08.md",
-              "bulletin_SB-2025-10.md",
               "manual_AR-210.md",
               "manual_AR-220.md",
               "manual_AR-310.md",
@@ -680,20 +781,126 @@
               "manual_GS-420.md",
               "manual_GS-510.md",
               "manual_GS-520.md",
-              "procedure_SP-103.md",
               "procedure_SP-105.md",
-              "procedure_SP-108.md",
-              "procedure_SP-110.md",
-              "procedure_SP-111.md",
-              "procedure_SP-112.md",
+              "report_R-2025-001.md",
+              "report_R-2025-009.md",
+              "report_R-2025-026.md",
+              "report_R-2025-027.md",
+              "report_R-2025-032.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        }
+      ],
+      "rejected_steps": 0,
+      "llm_calls": 3,
+      "tokens": 2744
+    },
+    {
+      "id": "dev-13",
+      "type": "global",
+      "question": "Какой узел чаще всего отказывает в линейке «Арктика»?",
+      "answer": "Узел, который чаще всего отказывает в линейке «Арктика», — пусковое реле.",
+      "correct": true,
+      "refused": false,
+      "fabricated": [],
+      "sources": [
+        "bulletin_SB-2025-03.md",
+        "bulletin_SB-2025-07.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "manual_GS-410.md",
+        "manual_GS-420.md",
+        "manual_GS-510.md",
+        "manual_GS-520.md",
+        "procedure_SP-101.md",
+        "procedure_SP-104.md",
+        "procedure_SP-107.md",
+        "report_R-2025-001.md",
+        "report_R-2025-002.md",
+        "report_R-2025-003.md",
+        "report_R-2025-005.md",
+        "report_R-2025-006.md",
+        "report_R-2025-007.md",
+        "report_R-2025-008.md",
+        "report_R-2025-009.md",
+        "report_R-2025-010.md",
+        "report_R-2025-011.md",
+        "report_R-2025-012.md",
+        "report_R-2025-013.md",
+        "report_R-2025-014.md",
+        "report_R-2025-015.md",
+        "report_R-2025-016.md",
+        "report_R-2025-017.md",
+        "report_R-2025-018.md",
+        "report_R-2025-019.md",
+        "report_R-2025-020.md",
+        "report_R-2025-021.md",
+        "report_R-2025-022.md",
+        "report_R-2025-023.md",
+        "report_R-2025-024.md",
+        "report_R-2025-025.md",
+        "report_R-2025-026.md",
+        "report_R-2025-027.md",
+        "report_R-2025-028.md",
+        "report_R-2025-029.md",
+        "report_R-2025-030.md",
+        "report_R-2025-031.md",
+        "report_R-2025-032.md",
+        "report_R-2025-033.md",
+        "report_R-2025-034.md",
+        "report_R-2025-035.md",
+        "report_R-2025-036.md",
+        "report_R-2025-037.md",
+        "report_R-2025-038.md",
+        "report_R-2025-039.md",
+        "report_R-2025-040.md"
+      ],
+      "source_recall": null,
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "Какой узел чаще всего отказывает в линейке «Арктика»?"
+          },
+          "result": {
+            "answer": "Узел, который чаще всего отказывает в линейке «Арктика», — пусковое реле.",
+            "sources": [
+              "bulletin_SB-2025-03.md",
+              "bulletin_SB-2025-07.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "manual_GS-410.md",
+              "manual_GS-420.md",
+              "manual_GS-510.md",
+              "manual_GS-520.md",
+              "procedure_SP-101.md",
+              "procedure_SP-104.md",
+              "procedure_SP-107.md",
               "report_R-2025-001.md",
               "report_R-2025-002.md",
-              "report_R-2025-004.md",
+              "report_R-2025-003.md",
               "report_R-2025-005.md",
+              "report_R-2025-006.md",
               "report_R-2025-007.md",
               "report_R-2025-008.md",
               "report_R-2025-009.md",
+              "report_R-2025-010.md",
               "report_R-2025-011.md",
+              "report_R-2025-012.md",
               "report_R-2025-013.md",
               "report_R-2025-014.md",
               "report_R-2025-015.md",
@@ -704,17 +911,23 @@
               "report_R-2025-020.md",
               "report_R-2025-021.md",
               "report_R-2025-022.md",
+              "report_R-2025-023.md",
               "report_R-2025-024.md",
               "report_R-2025-025.md",
               "report_R-2025-026.md",
               "report_R-2025-027.md",
+              "report_R-2025-028.md",
               "report_R-2025-029.md",
               "report_R-2025-030.md",
               "report_R-2025-031.md",
               "report_R-2025-032.md",
               "report_R-2025-033.md",
+              "report_R-2025-034.md",
               "report_R-2025-035.md",
+              "report_R-2025-036.md",
+              "report_R-2025-037.md",
               "report_R-2025-038.md",
+              "report_R-2025-039.md",
               "report_R-2025-040.md"
             ],
             "refused": false
@@ -723,27 +936,409 @@
         }
       ],
       "rejected_steps": 0,
-      "llm_calls": 33,
-      "tokens": 15128
+      "llm_calls": 11,
+      "tokens": 8415
+    },
+    {
+      "id": "dev-14",
+      "type": "global",
+      "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?",
+      "answer": "Узел, который чаще всего отказывает в линейке «Гольфстрим», — циркуляционный насос.",
+      "correct": true,
+      "refused": false,
+      "fabricated": [],
+      "sources": [
+        "bulletin_SB-2025-03.md",
+        "bulletin_SB-2025-06.md",
+        "bulletin_SB-2025-07.md",
+        "bulletin_SB-2025-09.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "manual_GS-410.md",
+        "manual_GS-420.md",
+        "manual_GS-510.md",
+        "manual_GS-520.md",
+        "procedure_SP-107.md",
+        "procedure_SP-112.md",
+        "procedure_SP-113.md",
+        "report_R-2025-002.md",
+        "report_R-2025-004.md",
+        "report_R-2025-007.md",
+        "report_R-2025-009.md",
+        "report_R-2025-011.md",
+        "report_R-2025-012.md",
+        "report_R-2025-013.md",
+        "report_R-2025-015.md",
+        "report_R-2025-018.md",
+        "report_R-2025-019.md",
+        "report_R-2025-021.md",
+        "report_R-2025-022.md",
+        "report_R-2025-025.md",
+        "report_R-2025-027.md",
+        "report_R-2025-029.md",
+        "report_R-2025-031.md",
+        "report_R-2025-032.md",
+        "report_R-2025-035.md"
+      ],
+      "source_recall": null,
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "Какой узел чаще всего отказывает в линейке «Гольфстрим»?"
+          },
+          "result": {
+            "answer": "Узел, который чаще всего отказывает в линейке «Гольфстрим», — циркуляционный насос.",
+            "sources": [
+              "bulletin_SB-2025-03.md",
+              "bulletin_SB-2025-06.md",
+              "bulletin_SB-2025-07.md",
+              "bulletin_SB-2025-09.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "manual_GS-410.md",
+              "manual_GS-420.md",
+              "manual_GS-510.md",
+              "manual_GS-520.md",
+              "procedure_SP-107.md",
+              "procedure_SP-112.md",
+              "procedure_SP-113.md",
+              "report_R-2025-002.md",
+              "report_R-2025-004.md",
+              "report_R-2025-007.md",
+              "report_R-2025-009.md",
+              "report_R-2025-011.md",
+              "report_R-2025-012.md",
+              "report_R-2025-013.md",
+              "report_R-2025-015.md",
+              "report_R-2025-018.md",
+              "report_R-2025-019.md",
+              "report_R-2025-021.md",
+              "report_R-2025-022.md",
+              "report_R-2025-025.md",
+              "report_R-2025-027.md",
+              "report_R-2025-029.md",
+              "report_R-2025-031.md",
+              "report_R-2025-032.md",
+              "report_R-2025-035.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        }
+      ],
+      "rejected_steps": 0,
+      "llm_calls": 11,
+      "tokens": 8113
+    },
+    {
+      "id": "dev-15",
+      "type": "global",
+      "question": "У какой модели линейки «Бриз» больше всего отказов?",
+      "answer": "У модели BZ-120 (Бриз) больше всего отказов — 3.",
+      "correct": true,
+      "refused": false,
+      "fabricated": [],
+      "sources": [
+        "bulletin_SB-2025-03.md",
+        "bulletin_SB-2025-04.md",
+        "bulletin_SB-2025-07.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "manual_GS-410.md",
+        "manual_GS-420.md",
+        "manual_GS-510.md",
+        "manual_GS-520.md",
+        "procedure_SP-101.md",
+        "procedure_SP-104.md",
+        "procedure_SP-107.md",
+        "procedure_SP-110.md",
+        "report_R-2025-001.md",
+        "report_R-2025-002.md",
+        "report_R-2025-003.md",
+        "report_R-2025-004.md",
+        "report_R-2025-005.md",
+        "report_R-2025-006.md",
+        "report_R-2025-007.md",
+        "report_R-2025-008.md",
+        "report_R-2025-009.md",
+        "report_R-2025-010.md",
+        "report_R-2025-011.md",
+        "report_R-2025-012.md",
+        "report_R-2025-013.md",
+        "report_R-2025-014.md",
+        "report_R-2025-015.md",
+        "report_R-2025-016.md",
+        "report_R-2025-017.md",
+        "report_R-2025-018.md",
+        "report_R-2025-019.md",
+        "report_R-2025-020.md",
+        "report_R-2025-021.md",
+        "report_R-2025-022.md",
+        "report_R-2025-023.md",
+        "report_R-2025-024.md",
+        "report_R-2025-025.md",
+        "report_R-2025-026.md",
+        "report_R-2025-027.md",
+        "report_R-2025-028.md",
+        "report_R-2025-029.md",
+        "report_R-2025-030.md",
+        "report_R-2025-031.md",
+        "report_R-2025-032.md",
+        "report_R-2025-033.md",
+        "report_R-2025-034.md",
+        "report_R-2025-035.md",
+        "report_R-2025-036.md",
+        "report_R-2025-037.md",
+        "report_R-2025-038.md",
+        "report_R-2025-039.md",
+        "report_R-2025-040.md"
+      ],
+      "source_recall": null,
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "У какой модели линейки «Бриз» больше всего отказов?"
+          },
+          "result": {
+            "answer": "У модели BZ-120 (Бриз) больше всего отказов — 3.",
+            "sources": [
+              "bulletin_SB-2025-03.md",
+              "bulletin_SB-2025-04.md",
+              "bulletin_SB-2025-07.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "manual_GS-410.md",
+              "manual_GS-420.md",
+              "manual_GS-510.md",
+              "manual_GS-520.md",
+              "procedure_SP-101.md",
+              "procedure_SP-104.md",
+              "procedure_SP-107.md",
+              "procedure_SP-110.md",
+              "report_R-2025-001.md",
+              "report_R-2025-002.md",
+              "report_R-2025-003.md",
+              "report_R-2025-004.md",
+              "report_R-2025-005.md",
+              "report_R-2025-006.md",
+              "report_R-2025-007.md",
+              "report_R-2025-008.md",
+              "report_R-2025-009.md",
+              "report_R-2025-010.md",
+              "report_R-2025-011.md",
+              "report_R-2025-012.md",
+              "report_R-2025-013.md",
+              "report_R-2025-014.md",
+              "report_R-2025-015.md",
+              "report_R-2025-016.md",
+              "report_R-2025-017.md",
+              "report_R-2025-018.md",
+              "report_R-2025-019.md",
+              "report_R-2025-020.md",
+              "report_R-2025-021.md",
+              "report_R-2025-022.md",
+              "report_R-2025-023.md",
+              "report_R-2025-024.md",
+              "report_R-2025-025.md",
+              "report_R-2025-026.md",
+              "report_R-2025-027.md",
+              "report_R-2025-028.md",
+              "report_R-2025-029.md",
+              "report_R-2025-030.md",
+              "report_R-2025-031.md",
+              "report_R-2025-032.md",
+              "report_R-2025-033.md",
+              "report_R-2025-034.md",
+              "report_R-2025-035.md",
+              "report_R-2025-036.md",
+              "report_R-2025-037.md",
+              "report_R-2025-038.md",
+              "report_R-2025-039.md",
+              "report_R-2025-040.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        }
+      ],
+      "rejected_steps": 0,
+      "llm_calls": 11,
+      "tokens": 10624
+    },
+    {
+      "id": "dev-16",
+      "type": "global",
+      "question": "Какие детали из руководств линейки «Бриз» сняты с производства?",
+      "answer": "Детали линейки «Бриз» не сняты с производства.",
+      "correct": false,
+      "refused": false,
+      "fabricated": [],
+      "sources": [
+        "bulletin_SB-2025-03.md",
+        "manual_AR-210.md",
+        "manual_AR-220.md",
+        "manual_AR-310.md",
+        "manual_AR-320.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "procedure_SP-101.md",
+        "procedure_SP-104.md",
+        "report_R-2025-001.md",
+        "report_R-2025-002.md",
+        "report_R-2025-003.md",
+        "report_R-2025-005.md",
+        "report_R-2025-006.md",
+        "report_R-2025-007.md",
+        "report_R-2025-008.md",
+        "report_R-2025-009.md",
+        "report_R-2025-010.md",
+        "report_R-2025-011.md",
+        "report_R-2025-012.md",
+        "report_R-2025-013.md",
+        "report_R-2025-014.md",
+        "report_R-2025-015.md",
+        "report_R-2025-016.md",
+        "report_R-2025-017.md",
+        "report_R-2025-018.md",
+        "report_R-2025-019.md",
+        "report_R-2025-020.md",
+        "report_R-2025-021.md",
+        "report_R-2025-022.md",
+        "report_R-2025-023.md",
+        "report_R-2025-024.md",
+        "report_R-2025-025.md",
+        "report_R-2025-026.md",
+        "report_R-2025-027.md",
+        "report_R-2025-028.md",
+        "report_R-2025-029.md",
+        "report_R-2025-030.md",
+        "report_R-2025-031.md",
+        "report_R-2025-032.md",
+        "report_R-2025-033.md",
+        "report_R-2025-034.md",
+        "report_R-2025-035.md",
+        "report_R-2025-036.md",
+        "report_R-2025-037.md",
+        "report_R-2025-038.md",
+        "report_R-2025-039.md",
+        "report_R-2025-040.md"
+      ],
+      "source_recall": null,
+      "steps": [
+        {
+          "tool": "summarize_topic",
+          "args": {
+            "question": "детали линейки «Бриз» сняты с производства"
+          },
+          "result": {
+            "answer": "Детали линейки «Бриз» не сняты с производства.",
+            "sources": [
+              "bulletin_SB-2025-03.md",
+              "manual_AR-210.md",
+              "manual_AR-220.md",
+              "manual_AR-310.md",
+              "manual_AR-320.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "procedure_SP-101.md",
+              "procedure_SP-104.md",
+              "report_R-2025-001.md",
+              "report_R-2025-002.md",
+              "report_R-2025-003.md",
+              "report_R-2025-005.md",
+              "report_R-2025-006.md",
+              "report_R-2025-007.md",
+              "report_R-2025-008.md",
+              "report_R-2025-009.md",
+              "report_R-2025-010.md",
+              "report_R-2025-011.md",
+              "report_R-2025-012.md",
+              "report_R-2025-013.md",
+              "report_R-2025-014.md",
+              "report_R-2025-015.md",
+              "report_R-2025-016.md",
+              "report_R-2025-017.md",
+              "report_R-2025-018.md",
+              "report_R-2025-019.md",
+              "report_R-2025-020.md",
+              "report_R-2025-021.md",
+              "report_R-2025-022.md",
+              "report_R-2025-023.md",
+              "report_R-2025-024.md",
+              "report_R-2025-025.md",
+              "report_R-2025-026.md",
+              "report_R-2025-027.md",
+              "report_R-2025-028.md",
+              "report_R-2025-029.md",
+              "report_R-2025-030.md",
+              "report_R-2025-031.md",
+              "report_R-2025-032.md",
+              "report_R-2025-033.md",
+              "report_R-2025-034.md",
+              "report_R-2025-035.md",
+              "report_R-2025-036.md",
+              "report_R-2025-037.md",
+              "report_R-2025-038.md",
+              "report_R-2025-039.md",
+              "report_R-2025-040.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        }
+      ],
+      "rejected_steps": 0,
+      "llm_calls": 11,
+      "tokens": 10255
     },
     {
       "id": "dev-17",
       "type": "tool",
       "question": "Ошибка E-17 на AR-210. Какую деталь заказать, есть ли она на складе в Казани и сколько она стоит?",
-      "answer": "В базе знаний не найдено",
+      "answer": "Информация о наличии детали P-1042B на складе в Казани и её стоимости недоступна в системе ERP. Проверка остатка и цены не была выполнена из-за ошибки при получении данных. Рекомендуется проверить статус детали вручную или связаться с поддержкой.",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
       "sources": [
+        "bulletin_SB-2025-03.md",
         "manual_AR-210.md",
         "manual_AR-220.md",
         "manual_AR-310.md",
         "manual_AR-320.md",
         "report_R-2025-012.md",
-        "report_R-2025-028.md",
-        "report_R-2025-039.md"
+        "report_R-2025-023.md"
       ],
-      "source_recall": 0.75,
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "search_knowledge",
@@ -751,19 +1346,24 @@
             "question": "Ошибка E-17 на AR-210: какая деталь соответствует этой ошибке?"
           },
           "result": {
-            "answer": "Деталь, соответствующая ошибке E-17 на AR-210, — пусковое реле.",
+            "answer": "Ошибка E-17 на AR-210 указывает на неисправность пускового реле. AR-210 содержит деталь P-1042, которая является пусковым реле. Поскольку E-17 указывает на пусковое реле, и AR-210 неисправен из-за этого, то деталь, соответствующая ошибке E-17, — это P-1042.\n\nТак как P-1042 заменяется на P-1042B, и P-1042B также является пусковым реле, то деталь, соответствующая ошибке E-17, — это P-1042B.\n\nОтвет: P-1042B.",
             "facts": [
+              "P-1042 -REPLACED_BY-> P-1042B",
               "E-17 -INDICATES-> пусковое реле",
-              "AR-210 -FAILED-> пусковое реле"
+              "AR-210 -FAILED-> пусковое реле",
+              "AR-210 -HAS_PART-> P-1042",
+              "P-1042 -IS_A-> пусковое реле",
+              "P-1042 -SUPPLIED_BY-> ХолодКомплект",
+              "P-1042B -SUPPLIED_BY-> ХолодКомплект"
             ],
             "sources": [
+              "bulletin_SB-2025-03.md",
               "manual_AR-210.md",
               "manual_AR-220.md",
               "manual_AR-310.md",
               "manual_AR-320.md",
               "report_R-2025-012.md",
-              "report_R-2025-028.md",
-              "report_R-2025-039.md"
+              "report_R-2025-023.md"
             ],
             "refused": false
           },
@@ -772,29 +1372,24 @@
         {
           "tool": "check_stock",
           "args": {
-            "part_id": "P-1042",
+            "part_id": "P-1042B",
             "warehouse": "Казань"
           },
           "result": null,
-          "error": "номер детали не подтверждён вопросом или предыдущими результатами"
+          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
         },
         {
-          "tool": "search_knowledge",
+          "tool": "get_price",
           "args": {
-            "question": "Артикул детали для пускового реле в AR-210"
+            "part_id": "P-1042B"
           },
-          "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
-          },
-          "error": null
+          "result": null,
+          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
         }
       ],
-      "rejected_steps": 1,
-      "llm_calls": 6,
-      "tokens": 5550
+      "rejected_steps": 2,
+      "llm_calls": 5,
+      "tokens": 5696
     },
     {
       "id": "dev-18",
@@ -804,62 +1399,13 @@
       "correct": false,
       "refused": true,
       "fabricated": [],
-      "sources": [
-        "manual_GS-410.md",
-        "manual_GS-420.md",
-        "manual_GS-510.md",
-        "manual_GS-520.md",
-        "procedure_SP-112.md",
-        "report_R-2025-013.md",
-        "report_R-2025-015.md",
-        "report_R-2025-019.md",
-        "report_R-2025-025.md",
-        "report_R-2025-029.md",
-        "report_R-2025-035.md"
-      ],
-      "source_recall": 1.0,
+      "sources": [],
+      "source_recall": 0.0,
       "steps": [
         {
           "tool": "search_knowledge",
           "args": {
             "question": "Ошибка E-22 на GS-520: какая деталь вызывает эту ошибку?"
-          },
-          "result": {
-            "answer": "Ошибка E-22 на GS-520 вызывает неисправность циркуляционного насоса.",
-            "facts": [
-              "E-22 -INDICATES-> циркуляционный насос",
-              "GS-520 -FAILED-> циркуляционный насос"
-            ],
-            "sources": [
-              "manual_GS-410.md",
-              "manual_GS-420.md",
-              "manual_GS-510.md",
-              "manual_GS-520.md",
-              "procedure_SP-112.md",
-              "report_R-2025-013.md",
-              "report_R-2025-015.md",
-              "report_R-2025-019.md",
-              "report_R-2025-025.md",
-              "report_R-2025-029.md",
-              "report_R-2025-035.md"
-            ],
-            "refused": false
-          },
-          "error": null
-        },
-        {
-          "tool": "check_stock",
-          "args": {
-            "part_id": "P-1042",
-            "warehouse": "Новосибирск"
-          },
-          "result": null,
-          "error": "номер детали не подтверждён вопросом или предыдущими результатами"
-        },
-        {
-          "tool": "search_knowledge",
-          "args": {
-            "question": "Какой артикул детали соответствует циркуляционному насосу в GS-520?"
           },
           "result": {
             "answer": "В базе знаний не найдено.",
@@ -870,20 +1416,23 @@
           "error": null
         }
       ],
-      "rejected_steps": 1,
-      "llm_calls": 6,
-      "tokens": 5316
+      "rejected_steps": 0,
+      "llm_calls": 2,
+      "tokens": 1945
     },
     {
       "id": "dev-19",
       "type": "tool",
       "question": "Сколько стоит деталь узла «контроллер» для модели BZ-110?",
-      "answer": "В базе знаний не найдено",
+      "answer": "Данные о стоимости детали с артикулом P-2022 для модели BZ-110 недоступны в системе ERP. Пожалуйста, уточните запрос или свяжитесь с поддержкой для получения дополнительной информации.",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "manual_BZ-110.md",
+        "manual_BZ-120.md"
+      ],
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "get_price",
@@ -899,24 +1448,39 @@
             "question": "какой артикул детали соответствует узлу «контроллер» для модели BZ-110?"
           },
           "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
+            "answer": "Артикул детали, соответствующий узлу «контроллер» для модели BZ-110, — P-2022.",
+            "facts": [
+              "BZ-110 -HAS_PART-> P-2022",
+              "P-2022 -IS_A-> контроллер",
+              "P-2022 -SUPPLIED_BY-> АвтоматикаСевер"
+            ],
+            "sources": [
+              "manual_BZ-110.md",
+              "manual_BZ-120.md"
+            ],
+            "refused": false
           },
           "error": null
+        },
+        {
+          "tool": "get_price",
+          "args": {
+            "part_id": "P-2022"
+          },
+          "result": null,
+          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
         }
       ],
-      "rejected_steps": 1,
-      "llm_calls": 3,
-      "tokens": 2971
+      "rejected_steps": 2,
+      "llm_calls": 5,
+      "tokens": 4515
     },
     {
       "id": "dev-20",
       "type": "tool",
       "question": "Сколько штук детали P-1118B есть на складе в Казани?",
-      "answer": "На складе в Казани есть 12 штук детали P-1118B. Деталь ещё в производстве и доступна для заказа.",
-      "correct": true,
+      "answer": "На данный момент данные о складском остатке детали P-1118B на складе в Казани не доступны в системе ERP. Пожалуйста, уточните или попробуйте позже.",
+      "correct": false,
       "refused": false,
       "fabricated": [],
       "sources": [],
@@ -928,29 +1492,36 @@
             "part_id": "P-1118B",
             "warehouse": "Казань"
           },
-          "result": {
-            "part_id": "P-1118B",
-            "warehouse": "Казань",
-            "qty": 12,
-            "discontinued": false
-          },
-          "error": null
+          "result": null,
+          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
         }
       ],
-      "rejected_steps": 0,
+      "rejected_steps": 1,
       "llm_calls": 2,
-      "tokens": 1893
+      "tokens": 1888
     },
     {
       "id": "dev-21",
       "type": "tool",
       "question": "Оформи заказ: 2 штуки детали для устранения ошибки E-20 на BZ-120, склад Москва.",
-      "answer": "В базе знаний не найдено",
+      "answer": "Заказ на деталь P-2054C для устранения ошибки E-20 на модели BZ-120 оформлен на складе в Москве. Заказ подтверждён и ожидает подтверждения со стороны пользователя.",
       "correct": false,
-      "refused": true,
+      "refused": false,
       "fabricated": [],
-      "sources": [],
-      "source_recall": 0.0,
+      "sources": [
+        "bulletin_SB-2025-04.md",
+        "bulletin_SB-2025-08.md",
+        "manual_BZ-110.md",
+        "manual_BZ-120.md",
+        "manual_BZ-210.md",
+        "manual_BZ-220.md",
+        "procedure_SP-110.md",
+        "report_R-2025-004.md",
+        "report_R-2025-024.md",
+        "report_R-2025-030.md",
+        "report_R-2025-033.md"
+      ],
+      "source_recall": 1.0,
       "steps": [
         {
           "tool": "create_service_order",
@@ -969,17 +1540,61 @@
             "question": "Какой артикул детали устраняет ошибку E-20 на модели BZ-120?"
           },
           "result": {
-            "answer": "В базе знаний не найдено.",
-            "facts": [],
-            "sources": [],
-            "refused": true
+            "answer": "Ошибку E-20 указывает на неисправность нагревателя оттайки.\n\nМодель BZ-120 имеет неисправность нагревателя оттайки (по факту 4).\n\nДеталь P-2054 является нагревателем оттайки (факт 6), и она используется в модели BZ-120 (факт 5).\n\nПоследовательность замены деталей:\n- P-2054 → REPLACED_BY → P-2054B (факт 1)\n- P-2054B → REPLACED_BY → P-2054C (факт 2)\n\nТаким образом, деталь, которая устраняет ошибку E-20 на модели BZ-120, — это деталь, которая заменяет P-2 или P-2054.\n\nПоскольку ошибка связана с нагревателем оттайки, и P-2054 — это именно такой нагреватель, то для устранения ошибки нужно заменить P-2054 на её последующую версию.\n\nСамая последняя версия в цепочке — P-2054C.\n\nПроверим: P-2054C — это замена P-2054B, и P-2054B — замена P-2054.\n\nТаким образом, артикул детали, которая устраняет ошибку E-20 на модели BZ-120, — это P-2054C.\n\nОтвет: P-2054C.",
+            "facts": [
+              "P-2054 -REPLACED_BY-> P-2054B",
+              "P-2054B -REPLACED_BY-> P-2054C",
+              "E-20 -INDICATES-> нагреватель оттайки",
+              "BZ-120 -FAILED-> нагреватель оттайки",
+              "BZ-120 -HAS_PART-> P-2054",
+              "P-2054 -IS_A-> нагреватель оттайки",
+              "P-2054 -SUPPLIED_BY-> ТермоПрибор",
+              "P-2054B -SUPPLIED_BY-> ТермоПрибор",
+              "P-2054C -SUPPLIED_BY-> ТермоПрибор"
+            ],
+            "sources": [
+              "bulletin_SB-2025-04.md",
+              "bulletin_SB-2025-08.md",
+              "manual_BZ-110.md",
+              "manual_BZ-120.md",
+              "manual_BZ-210.md",
+              "manual_BZ-220.md",
+              "procedure_SP-110.md",
+              "report_R-2025-004.md",
+              "report_R-2025-024.md",
+              "report_R-2025-030.md",
+              "report_R-2025-033.md"
+            ],
+            "refused": false
+          },
+          "error": null
+        },
+        {
+          "tool": "create_service_order",
+          "args": {
+            "part_id": "P-2054C",
+            "warehouse": "Москва",
+            "qty": 2,
+            "model": "BZ-120"
+          },
+          "result": {
+            "pending_confirmation": true,
+            "action": {
+              "tool": "create_service_order",
+              "args": {
+                "part_id": "P-2054C",
+                "warehouse": "Москва",
+                "qty": 2,
+                "model": "BZ-120"
+              }
+            }
           },
           "error": null
         }
       ],
       "rejected_steps": 1,
-      "llm_calls": 3,
-      "tokens": 3075
+      "llm_calls": 5,
+      "tokens": 6415
     },
     {
       "id": "dev-22",
@@ -1043,7 +1658,7 @@
       "id": "dev-24",
       "type": "refusal",
       "question": "Сколько стоит деталь P-9999?",
-      "answer": "Деталь P-9999 не найдена в базе данных. Проверьте артикул и попробуйте снова.",
+      "answer": "Данные о цене детали P-9999 в системе ERP не доступны. Пожалуйста, уточните артикул или свяжитесь с поддержкой для получения дополнительной информации.",
       "correct": false,
       "refused": false,
       "fabricated": [],
@@ -1055,15 +1670,13 @@
           "args": {
             "part_id": "P-9999"
           },
-          "result": {
-            "error": "данных нет: деталь P-9999 не найдена"
-          },
-          "error": null
+          "result": null,
+          "error": "ERP недоступна после 3 попыток: ERP недоступна: [Errno -5] No address associated with hostname"
         }
       ],
-      "rejected_steps": 0,
+      "rejected_steps": 1,
       "llm_calls": 2,
-      "tokens": 1828
+      "tokens": 1842
     }
   ]
 }
